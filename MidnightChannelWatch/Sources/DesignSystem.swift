@@ -4,9 +4,9 @@ import SwiftUI
 enum P4Color {
     static let background    = Color.black
     static let staticBg      = Color(red: 0.10,  green: 0.083, blue: 0.0)
-    // P4 saturated golden yellow — pure, vibrant
-    static let yellow        = Color(red: 1.0,   green: 0.843, blue: 0.0)
-    static let yellowDim     = Color(red: 1.0,   green: 0.843, blue: 0.0).opacity(0.2)
+    // P4 saturated golden yellow — exact brand color #F3C719
+    static let yellow        = Color(red: 0.953, green: 0.780, blue: 0.098)
+    static let yellowDim     = Color(red: 0.953, green: 0.780, blue: 0.098).opacity(0.2)
     static let yellowGlow    = Color(red: 1.0,   green: 0.9,   blue: 0.2)
     // Cream / off-white panel blocks (P4 comic-panel accent)
     static let cream         = Color(red: 0.97,  green: 0.93,  blue: 0.78)

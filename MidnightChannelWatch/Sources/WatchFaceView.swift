@@ -5,10 +5,69 @@ struct WatchFaceView: View {
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
-        P4Mosaic(isLuminanceReduced: isLuminanceReduced)
-            .ignoresSafeArea()
-            // Invisible VideoPlayer — watchOS auto-hides the status-bar time.
-            .background(TimeHider())
+        TimelineView(.periodic(from: .now, by: 1.0)) { context in
+            // Content layer respects safe area so overlays don't clip on the curve.
+            ZStack {
+                // Top-left P4 logo — pinned to true top-left corner (ignores safe area)
+                Image("p4g_logo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 32)
+                    .opacity(isLuminanceReduced ? 0.5 : 1.0)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(.leading, 6)
+                    .padding(.top, 4)
+                    .ignoresSafeArea(edges: .top)
+
+                // Top-right black time plate — pinned to top-right corner
+                TimePlate(date: context.date, isLuminanceReduced: isLuminanceReduced)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            }
+            // Mosaic fills the whole screen behind the content.
+            .background {
+                P4Mosaic(isLuminanceReduced: isLuminanceReduced)
+                    .ignoresSafeArea()
+            }
+        }
+        // Invisible VideoPlayer — watchOS auto-hides the status-bar time.
+        .background(TimeHider())
+    }
+}
+
+// MARK: - Time Plate (black overlay, top-right, P4G font)
+private struct TimePlate: View {
+    let date: Date
+    let isLuminanceReduced: Bool
+
+    private var cal: Calendar { Calendar.current }
+    private var hourStr:   String { String(format: "%02d", cal.component(.hour, from: date)) }
+    private var minuteStr: String { String(format: "%02d", cal.component(.minute, from: date)) }
+    private var dateLine:  String {
+        date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()).uppercased()
+    }
+
+    var body: some View {
+        VStack(alignment: .trailing, spacing: -2) {
+            Text(dateLine)
+                .font(P4Font.label(11))
+                .foregroundColor(P4Color.white)
+                .tracking(1)
+                .lineLimit(1)
+                .fixedSize()
+            Text("\(hourStr):\(minuteStr)")
+                .font(P4Font.time(40))
+                .foregroundColor(.white)
+                .lineLimit(1)
+                .fixedSize()
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(
+            Rectangle()
+                .fill(Color.black.opacity(isLuminanceReduced ? 0.7 : 0.92))
+        )
+        .padding(.trailing, 2)
+        .padding(.top, 2)
     }
 }
 
@@ -40,14 +99,14 @@ private struct P4Mosaic: View {
     private var line:   Color { Color.black.opacity(isLuminanceReduced ? 0.5 : 0.85) }
 
     // Layout fractions
-    private let topH:   CGFloat = 0.22    // top row height
-    private let botY:   CGFloat = 0.85    // bottom strip starts here
+    private let topH:   CGFloat = 0.20    // top row height (trimmed slightly)
+    private let botY:   CGFloat = 0.78    // bottom strip starts here (taller footer)
     private let sideW:  CGFloat = 0.18    // side column width (SAME for left & right)
     // Left column: Yellow (top) / Cream (tall middle) / Yellow (bottom)
-    private let leftCreamTop: CGFloat = 0.22   // left cream starts here (yellow above)
-    private let leftCreamBot: CGFloat = 0.62   // left cream ends here (yellow below)
+    private let leftCreamTop: CGFloat = 0.20   // left cream starts here (yellow above)
+    private let leftCreamBot: CGFloat = 0.56   // left cream ends here (yellow below)
     // Right column: Cream (from very top) / Yellow (bottom)
-    private let rightCreamBot: CGFloat = 0.58  // right cream ends here (yellow below)
+    private let rightCreamBot: CGFloat = 0.53  // right cream ends here (yellow below)
 
     var body: some View {
         GeometryReader { geo in
@@ -90,6 +149,31 @@ private struct P4Mosaic: View {
                     // Bottom strip divider
                     stroke(CGPoint(x: 0, y: h*botY), CGPoint(x: w, y: h*botY), 2.5)
                 }
+
+                // ── CYAN inner-accent outline inside each tile (P4 print registration look) ──
+                Canvas { ctx, size in
+                    let accent = isLuminanceReduced ? P4Color.spTeal.opacity(0.18) : P4Color.spTeal.opacity(0.45)
+                    let inset: CGFloat = 2
+                    func frameRect(_ x: CGFloat, _ y: CGFloat, _ rw: CGFloat, _ rh: CGFloat) {
+                        let r = CGRect(x: w*x + inset, y: h*y + inset,
+                                       width: w*rw - inset*2, height: h*rh - inset*2)
+                        ctx.stroke(Path(roundedRect: r, cornerRadius: 0.5), with: .color(accent), lineWidth: 1.0)
+                    }
+                    // Top row tiles (Y | Y) above the center, spanning 0..rightX
+                    frameRect(0,      0,    0.42,          topH)             // top-left Y
+                    frameRect(0.42,   0,    rightX - 0.42, topH)             // top-center Y
+                    // Center stage
+                    frameRect(sideW,  topH, rightX - sideW, botY - topH)     // center stage
+                    // Left column tiles
+                    frameRect(0,      topH,          sideW, leftCreamTop - topH)        // left top Y
+                    frameRect(0,      leftCreamTop,  sideW, leftCreamBot - leftCreamTop) // left cream
+                    frameRect(0,      leftCreamBot,  sideW, botY - leftCreamBot)        // left bottom Y
+                    // Right column tiles
+                    frameRect(rightX, 0,             sideW, rightCreamBot)              // right cream
+                    frameRect(rightX, rightCreamBot, sideW, botY - rightCreamBot)       // right bottom Y
+                    // Bottom strip
+                    frameRect(0,      botY, 1.0, 1.0 - botY)
+                }
             }
             .frame(width: w, height: h)
         }
@@ -102,4 +186,5 @@ private struct P4Mosaic: View {
             .frame(width: geo.size.width * rw, height: geo.size.height * rh)
             .position(x: geo.size.width * (x + rw/2), y: geo.size.height * (y + rh/2))
     }
+
 }
