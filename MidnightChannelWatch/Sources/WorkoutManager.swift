@@ -10,6 +10,9 @@ final class WorkoutManager: NSObject, ObservableObject {
     private var session: HKWorkoutSession?
     private var builder: HKLiveWorkoutBuilder?
 
+    // Live heart rate (BPM), shown on the face as Persona "HP".
+    @Published var heartRate: Int = 0
+
     func requestAuthorizationAndStart() {
         guard HKHealthStore.isHealthDataAvailable() else { return }
 
@@ -23,8 +26,36 @@ final class WorkoutManager: NSObject, ObservableObject {
         startSession()
 
         let typesToShare: Set = [HKQuantityType.workoutType()]
-        let typesToRead:  Set<HKObjectType> = []
-        healthStore.requestAuthorization(toShare: typesToShare, read: typesToRead) { _, _ in }
+        let typesToRead: Set<HKObjectType> = [HKQuantityType(.heartRate)]
+        healthStore.requestAuthorization(toShare: typesToShare, read: typesToRead) { [weak self] _, _ in
+            // Start the direct HR stream once auth is resolved (granted or not —
+            // if denied the query just returns nothing).
+            Task { @MainActor in self?.startHeartRateQuery() }
+        }
+    }
+
+    // Direct heart-rate stream — independent of the workout builder, so SP
+    // populates even if the builder's statistics lag.
+    private var hrQuery: HKAnchoredObjectQuery?
+
+    private func startHeartRateQuery() {
+        guard hrQuery == nil else { return }
+        let hrType = HKQuantityType(.heartRate)
+        let unit = HKUnit.count().unitDivided(by: .minute())
+
+        let handler: (HKAnchoredObjectQuery, [HKSample]?, [HKDeletedObject]?, HKQueryAnchor?, Error?) -> Void = { [weak self] _, samples, _, _, _ in
+            guard let self,
+                  let last = (samples as? [HKQuantitySample])?.last else { return }
+            let bpm = Int(last.quantity.doubleValue(for: unit).rounded())
+            Task { @MainActor in self.heartRate = bpm }
+        }
+
+        let query = HKAnchoredObjectQuery(type: hrType, predicate: nil,
+                                          anchor: nil, limit: HKObjectQueryNoLimit,
+                                          resultsHandler: handler)
+        query.updateHandler = handler
+        healthStore.execute(query)
+        hrQuery = query
     }
 
     private func startSession() {
@@ -74,5 +105,12 @@ extension WorkoutManager: HKLiveWorkoutBuilderDelegate {
     nonisolated func workoutBuilderDidCollectEvent(_ workoutBuilder: HKLiveWorkoutBuilder) {}
 
     nonisolated func workoutBuilder(_ workoutBuilder: HKLiveWorkoutBuilder,
-                                    didCollectDataOf collectedTypes: Set<HKSampleType>) {}
+                                    didCollectDataOf collectedTypes: Set<HKSampleType>) {
+        let hrType = HKQuantityType(.heartRate)
+        guard collectedTypes.contains(hrType),
+              let stats = workoutBuilder.statistics(for: hrType),
+              let bpm = stats.mostRecentQuantity()?
+                .doubleValue(for: HKUnit.count().unitDivided(by: .minute())) else { return }
+        Task { @MainActor in self.heartRate = Int(bpm.rounded()) }
+    }
 }

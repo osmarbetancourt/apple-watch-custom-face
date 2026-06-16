@@ -66,9 +66,13 @@ targets:
         # in Settings → Return to Clock as an in-session app).
         WKBackgroundModes:
           - workout-processing
-        # Required for HKWorkoutSession foreground lock
-        NSHealthShareUsageDescription: "Midnight Channel uses a background workout session to keep the watch face active."
+        # Required for HKWorkoutSession foreground lock + live heart rate (SP)
+        NSHealthShareUsageDescription: "Midnight Channel shows your heart rate and keeps the watch face active."
         NSHealthUpdateUsageDescription: "Midnight Channel uses a background workout session to keep the watch face active."
+        # Live step count (CoreMotion)
+        NSMotionUsageDescription: "Midnight Channel shows your daily step count on the face."
+        # Local weather (CoreLocation → Open-Meteo)
+        NSLocationWhenInUseUsageDescription: "Midnight Channel shows local weather on the face."
         # UIAppFonts MUST be a proper array for the font to register at runtime
         UIAppFonts:
           - Fontsona4Golden.ttf

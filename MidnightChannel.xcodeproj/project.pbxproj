@@ -10,20 +10,24 @@
 		1A50E19AA61F5838A5CCC0B7 /* YuSprite.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCDF3515EE46C6C659A345D /* YuSprite.swift */; };
 		2628DB2EFD1F91C6162B3D7D /* WatchFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */; };
 		436529DCFFE6640B0E3926C6 /* WeaknessAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */; };
+		4672C4B55F7C781FF3C6DD60 /* WeatherManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727F4B2DDEF22483900D7612 /* WeatherManager.swift */; };
 		5BE77304E48D5D432D0DBA8A /* Fontsona4Golden.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */; };
 		5D21BB16D85DEF47DA3B3045 /* MidnightChannelWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DFF8BACC6F174200BFD00017 /* MidnightChannelWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		75A9BFE4DFD1F7FE745EB7B2 /* MidnightComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB07042AD4D95D0D50FBFEA /* MidnightComplication.swift */; };
 		8EB896B5A8C9B059615A30DE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 442FD54115E8587A535407E8 /* Assets.xcassets */; };
 		9C00CA156D8B79E025F78EF1 /* Fontsona4Golden.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */; };
 		9E7ED9392A8FED5A052F79A6 /* MidnightChannelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */; };
+		A5E4418079BE8E4EDD48729E /* WristFlickDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A21D4A092FE3D2326FEC449 /* WristFlickDetector.swift */; };
 		B3B30056CA2292B4D3AFC53E /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */; };
 		B4EA947C92A0784B6001517E /* MidnightChannelComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B06004C7A0EF7D476EE105F2 /* MidnightChannelComplication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B5AA2CFAB092C44181D2318E /* persona_scream.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = EBFC7FEBEF90C0F058835039 /* persona_scream.mp3 */; };
 		D555BFD4B6EF7F7D750294EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B30ADE5733BF81A5300636A2 /* Assets.xcassets */; };
+		E433569A317EE9793CE68A7D /* P4WeatherIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE9E5F8DC75B222C46BD4B6 /* P4WeatherIcon.swift */; };
 		EEC4F8491A58B0AE7F23F3A7 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4CC41BD3607151D7067D89 /* DesignSystem.swift */; };
 		EFC26C834C8B9AC77846718A /* CompanionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94C4174316FC5E8F88B5FAE /* CompanionView.swift */; };
 		F1CC5994040A3CFC6281BD45 /* StaticNoiseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9422BC22A6BEC58382908E28 /* StaticNoiseView.swift */; };
 		F1E252430BC7325F33CE0DE7 /* MidnightChannelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE42D2D041D13F47C367C50E /* MidnightChannelApp.swift */; };
+		FAFA8154C43DE54D580C680B /* MetricsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5B81001E060EEC6DB57463 /* MetricsManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -70,11 +74,15 @@
 
 /* Begin PBXFileReference section */
 		03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fontsona4Golden.ttf; sourceTree = "<group>"; };
+		0EE9E5F8DC75B222C46BD4B6 /* P4WeatherIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P4WeatherIcon.swift; sourceTree = "<group>"; };
+		2A21D4A092FE3D2326FEC449 /* WristFlickDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristFlickDetector.swift; sourceTree = "<group>"; };
 		2B80FABF4EBB051D36ED903F /* MidnightChannel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MidnightChannel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		442FD54115E8587A535407E8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeaknessAnimation.swift; sourceTree = "<group>"; };
 		6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidnightChannelApp.swift; sourceTree = "<group>"; };
+		727F4B2DDEF22483900D7612 /* WeatherManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherManager.swift; sourceTree = "<group>"; };
 		7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutManager.swift; sourceTree = "<group>"; };
+		7D5B81001E060EEC6DB57463 /* MetricsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsManager.swift; sourceTree = "<group>"; };
 		9422BC22A6BEC58382908E28 /* StaticNoiseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaticNoiseView.swift; sourceTree = "<group>"; };
 		A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchFaceView.swift; sourceTree = "<group>"; };
 		ABB07042AD4D95D0D50FBFEA /* MidnightComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidnightComplication.swift; sourceTree = "<group>"; };
@@ -130,11 +138,15 @@
 			isa = PBXGroup;
 			children = (
 				CE4CC41BD3607151D7067D89 /* DesignSystem.swift */,
+				7D5B81001E060EEC6DB57463 /* MetricsManager.swift */,
 				6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */,
+				0EE9E5F8DC75B222C46BD4B6 /* P4WeatherIcon.swift */,
 				9422BC22A6BEC58382908E28 /* StaticNoiseView.swift */,
 				A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */,
 				5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */,
+				727F4B2DDEF22483900D7612 /* WeatherManager.swift */,
 				7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */,
+				2A21D4A092FE3D2326FEC449 /* WristFlickDetector.swift */,
 				CCCDF3515EE46C6C659A345D /* YuSprite.swift */,
 			);
 			path = Sources;
@@ -308,11 +320,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				EEC4F8491A58B0AE7F23F3A7 /* DesignSystem.swift in Sources */,
+				FAFA8154C43DE54D580C680B /* MetricsManager.swift in Sources */,
 				9E7ED9392A8FED5A052F79A6 /* MidnightChannelApp.swift in Sources */,
+				E433569A317EE9793CE68A7D /* P4WeatherIcon.swift in Sources */,
 				F1CC5994040A3CFC6281BD45 /* StaticNoiseView.swift in Sources */,
 				2628DB2EFD1F91C6162B3D7D /* WatchFaceView.swift in Sources */,
 				436529DCFFE6640B0E3926C6 /* WeaknessAnimation.swift in Sources */,
+				4672C4B55F7C781FF3C6DD60 /* WeatherManager.swift in Sources */,
 				B3B30056CA2292B4D3AFC53E /* WorkoutManager.swift in Sources */,
+				A5E4418079BE8E4EDD48729E /* WristFlickDetector.swift in Sources */,
 				1A50E19AA61F5838A5CCC0B7 /* YuSprite.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -21,9 +21,13 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Midnight Channel uses a background workout session to keep the watch face active.</string>
+	<string>Midnight Channel shows your heart rate and keeps the watch face active.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Midnight Channel uses a background workout session to keep the watch face active.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Midnight Channel shows local weather on the face.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Midnight Channel shows your daily step count on the face.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Fontsona4Golden.ttf</string>

@@ -3,9 +3,14 @@ import AVKit
 
 struct WatchFaceView: View {
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
+    @EnvironmentObject private var workoutManager: WorkoutManager
 
     // Triggers the weakness glasses animation overlay.
     @State private var playWeakness = false
+
+    // Live face metrics.
+    @StateObject private var metrics = MetricsManager()
+    @StateObject private var weather = WeatherManager()
 
     // Time plate aligns to the mosaic grid:
     // left edge = first-tile divider (0.42); plate sits anchored to the top,
@@ -24,7 +29,8 @@ struct WatchFaceView: View {
                     let plateW = w * (1.0 - plateStartX)
                     let plateH = h * (plateBottomY - plateTopY)
                     ZStack(alignment: .topLeading) {
-                        // Top-left P4 logo — pinned to true top-left corner
+                        // Top-left P4 logo — pinned to true top-left corner.
+                        // Tapping it triggers the weakness animation (intentional).
                         Image("p4g_logo")
                             .resizable()
                             .scaledToFit()
@@ -32,12 +38,40 @@ struct WatchFaceView: View {
                             .opacity(isLuminanceReduced ? 0.5 : 1.0)
                             .padding(.leading, 6)
                             .padding(.top, 4)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                guard !playWeakness else { return }
+                                playWeakness = true
+                            }
 
                         // Black time plate — lower band, left edge on the grid line
                         TimePlate(date: context.date, isLuminanceReduced: isLuminanceReduced)
                             .frame(width: plateW, height: plateH, alignment: .center)
                             .position(x: w * plateStartX + plateW / 2,
                                       y: h * plateTopY + plateH / 2)
+
+                        // Bottom P4G stat strips: HP (battery), SP (heart rate),
+                        // steps, weather.
+                        StatStrips(
+                            hp: metrics.batteryPercent,
+                            sp: workoutManager.heartRate,
+                            steps: metrics.steps,
+                            stepGoal: metrics.stepGoal,
+                            tempC: weather.tempC,
+                            condition: weather.condition,
+                            dimmed: isLuminanceReduced
+                        )
+                        .frame(width: w, height: h * 0.22)
+                        .position(x: w * 0.5, y: h * 0.89)
+
+                        // Yu Narukami — anchored on TOP of the stat strips and
+                        // above everything else (last = highest z-order).
+                        Image("yu_narukami")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: w * 0.70, height: h * 0.52, alignment: .bottom)
+                            .opacity(isLuminanceReduced ? 0.45 : 1.0)
+                            .position(x: w * 0.5, y: h * 0.78 - (h * 0.52) / 2)
                     }
                 }
                 .ignoresSafeArea()
@@ -50,27 +84,73 @@ struct WatchFaceView: View {
             // Invisible VideoPlayer — watchOS auto-hides the status-bar time.
             .background(TimeHider())
 
-            // ── TRY button (temporary, for tuning the animation) ──
-            VStack {
-                Spacer()
-                Button {
-                    playWeakness = true
-                } label: {
-                    Text("TRY")
-                        .font(P4Font.label(13))
-                        .foregroundColor(.black)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 5)
-                        .background(Capsule().fill(P4Color.cream))
-                }
-                .buttonStyle(.plain)
-                .padding(.bottom, 4)
-            }
-            .opacity(playWeakness ? 0 : 1)
-
             // ── Weakness animation overlay (on top of everything) ──
             WeaknessAnimation(isPlaying: $playWeakness)
+                .allowsHitTesting(false)
         }
+        .onAppear {
+            metrics.start()
+            weather.start()
+        }
+    }
+}
+
+// MARK: - Stat Strips (P4G bottom bar)
+private struct StatStrips: View {
+    let hp: Int
+    let sp: Int
+    let steps: Int
+    let stepGoal: Int
+    let tempC: Int?
+    let condition: WeatherManager.Condition
+    let dimmed: Bool
+
+    private var ink: Color { dimmed ? P4Color.cream.opacity(0.6) : P4Color.cream }
+
+    var body: some View {
+        VStack(spacing: 3) {
+            HStack(spacing: 4) {
+                stat(label: "HP", value: "\(hp)")
+                stat(label: "SP", value: sp > 0 ? "\(sp)" : "--")
+            }
+            HStack(spacing: 4) {
+                stat(label: "STEP", value: "\(steps)")
+                weatherStat
+            }
+        }
+        .padding(.horizontal, 6)
+    }
+
+    private func stat(label: String, value: String) -> some View {
+        HStack(spacing: 4) {
+            Text(label)
+                .font(P4Font.label(11))
+                .foregroundColor(P4Color.yellow)
+            Text(value)
+                .font(P4Font.label(13))
+                .foregroundColor(ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 3)
+        .frame(maxWidth: .infinity)
+        .background(Rectangle().fill(Color.black.opacity(dimmed ? 0.6 : 0.85)))
+    }
+
+    private var weatherStat: some View {
+        HStack(spacing: 4) {
+            P4WeatherIcon(condition: condition, size: 20)
+            Text(tempC.map { "\($0)°" } ?? "--")
+                .font(P4Font.label(13))
+                .foregroundColor(ink)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 3)
+        .frame(maxWidth: .infinity)
+        .background(Rectangle().fill(Color.black.opacity(dimmed ? 0.6 : 0.85)))
     }
 }
 
