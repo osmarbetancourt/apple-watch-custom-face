@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		1A50E19AA61F5838A5CCC0B7 /* YuSprite.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCDF3515EE46C6C659A345D /* YuSprite.swift */; };
 		2628DB2EFD1F91C6162B3D7D /* WatchFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */; };
+		3D00A0675415A28561562A08 /* CRTEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79195C242268D1F2F78368C1 /* CRTEffect.swift */; };
 		436529DCFFE6640B0E3926C6 /* WeaknessAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */; };
 		4672C4B55F7C781FF3C6DD60 /* WeatherManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727F4B2DDEF22483900D7612 /* WeatherManager.swift */; };
 		5BE77304E48D5D432D0DBA8A /* Fontsona4Golden.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */; };
@@ -81,6 +82,7 @@
 		5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeaknessAnimation.swift; sourceTree = "<group>"; };
 		6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidnightChannelApp.swift; sourceTree = "<group>"; };
 		727F4B2DDEF22483900D7612 /* WeatherManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherManager.swift; sourceTree = "<group>"; };
+		79195C242268D1F2F78368C1 /* CRTEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CRTEffect.swift; sourceTree = "<group>"; };
 		7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutManager.swift; sourceTree = "<group>"; };
 		7D5B81001E060EEC6DB57463 /* MetricsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsManager.swift; sourceTree = "<group>"; };
 		9422BC22A6BEC58382908E28 /* StaticNoiseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaticNoiseView.swift; sourceTree = "<group>"; };
@@ -137,6 +139,7 @@
 		A294791B1D34429E1DE2B966 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				79195C242268D1F2F78368C1 /* CRTEffect.swift */,
 				CE4CC41BD3607151D7067D89 /* DesignSystem.swift */,
 				7D5B81001E060EEC6DB57463 /* MetricsManager.swift */,
 				6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */,
@@ -319,6 +322,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3D00A0675415A28561562A08 /* CRTEffect.swift in Sources */,
 				EEC4F8491A58B0AE7F23F3A7 /* DesignSystem.swift in Sources */,
 				FAFA8154C43DE54D580C680B /* MetricsManager.swift in Sources */,
 				9E7ED9392A8FED5A052F79A6 /* MidnightChannelApp.swift in Sources */,

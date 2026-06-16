@@ -84,6 +84,9 @@ struct WatchFaceView: View {
             // Invisible VideoPlayer — watchOS auto-hides the status-bar time.
             .background(TimeHider())
 
+            // ── CRT / Midnight Channel overlay (over the face, under the anim) ──
+            CRTEffect(dimmed: isLuminanceReduced)
+
             // ── Weakness animation overlay (on top of everything) ──
             WeaknessAnimation(isPlaying: $playWeakness)
                 .allowsHitTesting(false)
