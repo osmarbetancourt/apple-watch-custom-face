@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		1A50E19AA61F5838A5CCC0B7 /* YuSprite.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCDF3515EE46C6C659A345D /* YuSprite.swift */; };
 		2628DB2EFD1F91C6162B3D7D /* WatchFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */; };
+		436529DCFFE6640B0E3926C6 /* WeaknessAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */; };
 		5BE77304E48D5D432D0DBA8A /* Fontsona4Golden.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */; };
 		5D21BB16D85DEF47DA3B3045 /* MidnightChannelWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DFF8BACC6F174200BFD00017 /* MidnightChannelWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		75A9BFE4DFD1F7FE745EB7B2 /* MidnightComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB07042AD4D95D0D50FBFEA /* MidnightComplication.swift */; };
@@ -17,6 +18,7 @@
 		9E7ED9392A8FED5A052F79A6 /* MidnightChannelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */; };
 		B3B30056CA2292B4D3AFC53E /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */; };
 		B4EA947C92A0784B6001517E /* MidnightChannelComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B06004C7A0EF7D476EE105F2 /* MidnightChannelComplication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B5AA2CFAB092C44181D2318E /* persona_scream.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = EBFC7FEBEF90C0F058835039 /* persona_scream.mp3 */; };
 		D555BFD4B6EF7F7D750294EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B30ADE5733BF81A5300636A2 /* Assets.xcassets */; };
 		EEC4F8491A58B0AE7F23F3A7 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4CC41BD3607151D7067D89 /* DesignSystem.swift */; };
 		EFC26C834C8B9AC77846718A /* CompanionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94C4174316FC5E8F88B5FAE /* CompanionView.swift */; };
@@ -70,6 +72,7 @@
 		03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fontsona4Golden.ttf; sourceTree = "<group>"; };
 		2B80FABF4EBB051D36ED903F /* MidnightChannel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MidnightChannel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		442FD54115E8587A535407E8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeaknessAnimation.swift; sourceTree = "<group>"; };
 		6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidnightChannelApp.swift; sourceTree = "<group>"; };
 		7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutManager.swift; sourceTree = "<group>"; };
 		9422BC22A6BEC58382908E28 /* StaticNoiseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaticNoiseView.swift; sourceTree = "<group>"; };
@@ -82,6 +85,7 @@
 		CE4CC41BD3607151D7067D89 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		DFF8BACC6F174200BFD00017 /* MidnightChannelWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MidnightChannelWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E94C4174316FC5E8F88B5FAE /* CompanionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionView.swift; sourceTree = "<group>"; };
+		EBFC7FEBEF90C0F058835039 /* persona_scream.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = persona_scream.mp3; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -117,6 +121,7 @@
 			children = (
 				442FD54115E8587A535407E8 /* Assets.xcassets */,
 				03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */,
+				EBFC7FEBEF90C0F058835039 /* persona_scream.mp3 */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -128,6 +133,7 @@
 				6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */,
 				9422BC22A6BEC58382908E28 /* StaticNoiseView.swift */,
 				A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */,
+				5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */,
 				7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */,
 				CCCDF3515EE46C6C659A345D /* YuSprite.swift */,
 			);
@@ -282,6 +288,7 @@
 			files = (
 				8EB896B5A8C9B059615A30DE /* Assets.xcassets in Resources */,
 				5BE77304E48D5D432D0DBA8A /* Fontsona4Golden.ttf in Resources */,
+				B5AA2CFAB092C44181D2318E /* persona_scream.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -304,6 +311,7 @@
 				9E7ED9392A8FED5A052F79A6 /* MidnightChannelApp.swift in Sources */,
 				F1CC5994040A3CFC6281BD45 /* StaticNoiseView.swift in Sources */,
 				2628DB2EFD1F91C6162B3D7D /* WatchFaceView.swift in Sources */,
+				436529DCFFE6640B0E3926C6 /* WeaknessAnimation.swift in Sources */,
 				B3B30056CA2292B4D3AFC53E /* WorkoutManager.swift in Sources */,
 				1A50E19AA61F5838A5CCC0B7 /* YuSprite.swift in Sources */,
 			);

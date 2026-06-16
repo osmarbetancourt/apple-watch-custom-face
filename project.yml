@@ -44,9 +44,11 @@ targets:
       - path: MidnightChannelWatch/Sources
       - path: MidnightChannelWatch/Resources/Assets.xcassets
       - path: MidnightChannelWatch/Resources/Fontsona4Golden.ttf
+      - path: MidnightChannelWatch/Resources/persona_scream.mp3
     resources:
       - path: MidnightChannelWatch/Resources/Assets.xcassets
       - path: MidnightChannelWatch/Resources/Fontsona4Golden.ttf
+      - path: MidnightChannelWatch/Resources/persona_scream.mp3
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.adrianahernandez.midnightchannel.watchkitapp

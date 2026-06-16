@@ -4,6 +4,9 @@ import AVKit
 struct WatchFaceView: View {
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
+    // Triggers the weakness glasses animation overlay.
+    @State private var playWeakness = false
+
     // Time plate aligns to the mosaic grid:
     // left edge = first-tile divider (0.42); plate sits anchored to the top,
     // ~70% in the top tile and ~30% spilling into the tile below (top-row line = 0.20)
@@ -12,38 +15,62 @@ struct WatchFaceView: View {
     private let plateBottomY: CGFloat = 0.27 // slightly shorter overall
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1.0)) { context in
-            GeometryReader { geo in
-                let w = geo.size.width
-                let h = geo.size.height
-                let plateW = w * (1.0 - plateStartX)
-                let plateH = h * (plateBottomY - plateTopY)
-                ZStack(alignment: .topLeading) {
-                    // Top-left P4 logo — pinned to true top-left corner
-                    Image("p4g_logo")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 38)
-                        .opacity(isLuminanceReduced ? 0.5 : 1.0)
-                        .padding(.leading, 6)
-                        .padding(.top, 4)
+        ZStack {
+            // ── The resting face ──
+            TimelineView(.periodic(from: .now, by: 1.0)) { context in
+                GeometryReader { geo in
+                    let w = geo.size.width
+                    let h = geo.size.height
+                    let plateW = w * (1.0 - plateStartX)
+                    let plateH = h * (plateBottomY - plateTopY)
+                    ZStack(alignment: .topLeading) {
+                        // Top-left P4 logo — pinned to true top-left corner
+                        Image("p4g_logo")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 38)
+                            .opacity(isLuminanceReduced ? 0.5 : 1.0)
+                            .padding(.leading, 6)
+                            .padding(.top, 4)
 
-                    // Black time plate — lower band, left edge on the grid line
-                    TimePlate(date: context.date, isLuminanceReduced: isLuminanceReduced)
-                        .frame(width: plateW, height: plateH, alignment: .center)
-                        .position(x: w * plateStartX + plateW / 2,
-                                  y: h * plateTopY + plateH / 2)
+                        // Black time plate — lower band, left edge on the grid line
+                        TimePlate(date: context.date, isLuminanceReduced: isLuminanceReduced)
+                            .frame(width: plateW, height: plateH, alignment: .center)
+                            .position(x: w * plateStartX + plateW / 2,
+                                      y: h * plateTopY + plateH / 2)
+                    }
+                }
+                .ignoresSafeArea()
+                // Mosaic fills the whole screen behind the content.
+                .background {
+                    P4Mosaic(isLuminanceReduced: isLuminanceReduced)
+                        .ignoresSafeArea()
                 }
             }
-            .ignoresSafeArea()
-            // Mosaic fills the whole screen behind the content.
-            .background {
-                P4Mosaic(isLuminanceReduced: isLuminanceReduced)
-                    .ignoresSafeArea()
+            // Invisible VideoPlayer — watchOS auto-hides the status-bar time.
+            .background(TimeHider())
+
+            // ── TRY button (temporary, for tuning the animation) ──
+            VStack {
+                Spacer()
+                Button {
+                    playWeakness = true
+                } label: {
+                    Text("TRY")
+                        .font(P4Font.label(13))
+                        .foregroundColor(.black)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 5)
+                        .background(Capsule().fill(P4Color.cream))
+                }
+                .buttonStyle(.plain)
+                .padding(.bottom, 4)
             }
+            .opacity(playWeakness ? 0 : 1)
+
+            // ── Weakness animation overlay (on top of everything) ──
+            WeaknessAnimation(isPlaying: $playWeakness)
         }
-        // Invisible VideoPlayer — watchOS auto-hides the status-bar time.
-        .background(TimeHider())
     }
 }
 

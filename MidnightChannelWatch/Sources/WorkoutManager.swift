@@ -10,14 +10,8 @@ final class WorkoutManager: NSObject, ObservableObject {
     private var session: HKWorkoutSession?
     private var builder: HKLiveWorkoutBuilder?
 
-    // DEBUG: surfaced on-screen so we can see if the session actually runs.
-    @Published var debugStatus: String = "init"
-
     func requestAuthorizationAndStart() {
-        guard HKHealthStore.isHealthDataAvailable() else {
-            debugStatus = "no-healthdata"
-            return
-        }
+        guard HKHealthStore.isHealthDataAvailable() else { return }
 
         // Start the session IMMEDIATELY — do not wait for the authorization
         // prompt. On watchOS the Health permission sheet appears on the paired
@@ -48,10 +42,8 @@ final class WorkoutManager: NSObject, ObservableObject {
             self.builder = newBuilder
             newSession.startActivity(with: .now)
             newBuilder.beginCollection(withStart: .now) { _, _ in }
-            debugStatus = "started:\(newSession.state.rawValue)"
         } catch {
             // HealthKit session failed — app still works, just won't stay foregrounded as aggressively
-            debugStatus = "ERR:\(error.localizedDescription)"
             print("[WorkoutManager] Failed to start session: \(error)")
         }
     }
@@ -70,13 +62,11 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
     nonisolated func workoutSession(_ workoutSession: HKWorkoutSession,
                                     didChangeTo toState: HKWorkoutSessionState,
                                     from fromState: HKWorkoutSessionState,
-                                    date: Date) {
-        Task { @MainActor in self.debugStatus = "state:\(toState.rawValue)" }
-    }
+                                    date: Date) {}
 
     nonisolated func workoutSession(_ workoutSession: HKWorkoutSession,
                                     didFailWithError error: Error) {
-        Task { @MainActor in self.debugStatus = "FAIL:\(error.localizedDescription)" }
+        print("[WorkoutManager] Session failed: \(error)")
     }
 }
 
