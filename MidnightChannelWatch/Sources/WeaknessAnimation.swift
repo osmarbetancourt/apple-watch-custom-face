@@ -28,6 +28,9 @@ struct WeaknessAnimation: View {
                         .resizable()
                         .scaledToFit()
                         .padding(.horizontal, 8)
+                        // The visible glasses sit in the lower part of the frame;
+                        // nudge up so they land in the true vertical center.
+                        .offset(y: -18)
                         .opacity(frame.opacity)
                 }
             }
