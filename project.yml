@@ -1,6 +1,6 @@
 name: MidnightChannel
 options:
-  bundleIdPrefix: com.osmarbetancourt
+  bundleIdPrefix: com.adrianahernandez
   deploymentTarget:
     iOS: "18.0"
     watchOS: "11.0"
@@ -8,7 +8,7 @@ options:
 
 settings:
   base:
-    DEVELOPMENT_TEAM: LK4BTQ9M45
+    DEVELOPMENT_TEAM: 57A26AC7QJ
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
@@ -24,7 +24,7 @@ targets:
       - path: MidnightChannel
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.osmarbetancourt.midnightchannel
+        PRODUCT_BUNDLE_IDENTIFIER: com.adrianahernandez.midnightchannel
         PRODUCT_NAME: MidnightChannel
         GENERATE_INFOPLIST_FILE: true
         INFOPLIST_KEY_CFBundleDisplayName: "Midnight Channel"
@@ -49,23 +49,60 @@ targets:
       - path: MidnightChannelWatch/Resources/Fontsona4Golden.ttf
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.osmarbetancourt.midnightchannel.watchkitapp
+        PRODUCT_BUNDLE_IDENTIFIER: com.adrianahernandez.midnightchannel.watchkitapp
         PRODUCT_NAME: "Midnight Channel"
-        GENERATE_INFOPLIST_FILE: true
-        INFOPLIST_KEY_CFBundleDisplayName: "Midnight Channel"
-        INFOPLIST_KEY_WKApplication: true
-        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.osmarbetancourt.midnightchannel
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_PREVIEWS: true
+    info:
+      path: MidnightChannelWatch/Info.plist
+      properties:
+        CFBundleDisplayName: "Midnight Channel"
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.adrianahernandez.midnightchannel
+        # Required so the HKWorkoutSession can hold the app in the foreground
+        # (this is what makes wrist-raise return to the face and registers it
+        # in Settings → Return to Clock as an in-session app).
+        WKBackgroundModes:
+          - workout-processing
         # Required for HKWorkoutSession foreground lock
-        INFOPLIST_KEY_NSHealthShareUsageDescription: "Midnight Channel uses a background workout session to keep the watch face active."
-        INFOPLIST_KEY_NSHealthUpdateUsageDescription: "Midnight Channel uses a background workout session to keep the watch face active."
-        INFOPLIST_KEY_UIAppFonts: "Fontsona4Golden.ttf"
+        NSHealthShareUsageDescription: "Midnight Channel uses a background workout session to keep the watch face active."
+        NSHealthUpdateUsageDescription: "Midnight Channel uses a background workout session to keep the watch face active."
+        # UIAppFonts MUST be a proper array for the font to register at runtime
+        UIAppFonts:
+          - Fontsona4Golden.ttf
     entitlements:
       path: MidnightChannelWatch/MidnightChannelWatch.entitlements
       properties:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.background-delivery: true
+    dependencies:
+      - target: MidnightChannelComplication
+
+  # WidgetKit complication — renders live time in the custom Fontsona font
+  # on a NATIVE watch face (the only way to keep our font + permanence
+  # without baking 1,440 per-minute images).
+  MidnightChannelComplication:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "11.0"
+    sources:
+      - path: MidnightChannelComplication/MidnightComplication.swift
+      - path: MidnightChannelWatch/Resources/Fontsona4Golden.ttf
+    resources:
+      - path: MidnightChannelWatch/Resources/Fontsona4Golden.ttf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adrianahernandez.midnightchannel.watchkitapp.p4gface
+        PRODUCT_NAME: MidnightChannelComplication
+        ENABLE_PREVIEWS: true
+    info:
+      path: MidnightChannelComplication/Info.plist
+      properties:
+        CFBundleDisplayName: "Midnight Channel"
+        UIAppFonts:
+          - Fontsona4Golden.ttf
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
 schemes:
   MidnightChannel:

@@ -11,9 +11,12 @@
 		2628DB2EFD1F91C6162B3D7D /* WatchFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */; };
 		5BE77304E48D5D432D0DBA8A /* Fontsona4Golden.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */; };
 		5D21BB16D85DEF47DA3B3045 /* MidnightChannelWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DFF8BACC6F174200BFD00017 /* MidnightChannelWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		75A9BFE4DFD1F7FE745EB7B2 /* MidnightComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB07042AD4D95D0D50FBFEA /* MidnightComplication.swift */; };
 		8EB896B5A8C9B059615A30DE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 442FD54115E8587A535407E8 /* Assets.xcassets */; };
+		9C00CA156D8B79E025F78EF1 /* Fontsona4Golden.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */; };
 		9E7ED9392A8FED5A052F79A6 /* MidnightChannelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */; };
 		B3B30056CA2292B4D3AFC53E /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */; };
+		B4EA947C92A0784B6001517E /* MidnightChannelComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B06004C7A0EF7D476EE105F2 /* MidnightChannelComplication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D555BFD4B6EF7F7D750294EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B30ADE5733BF81A5300636A2 /* Assets.xcassets */; };
 		EEC4F8491A58B0AE7F23F3A7 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4CC41BD3607151D7067D89 /* DesignSystem.swift */; };
 		EFC26C834C8B9AC77846718A /* CompanionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94C4174316FC5E8F88B5FAE /* CompanionView.swift */; };
@@ -22,6 +25,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		19687A1F6C7A3D151F3F20A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F3FEA3656EC98F4E43E33C49 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B780035E1BEDFB6316FA5302;
+			remoteInfo = MidnightChannelComplication;
+		};
 		6ECFE6DB90BC52A02FCC0F14 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = F3FEA3656EC98F4E43E33C49 /* Project object */;
@@ -32,6 +42,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		025E175CFB3EF8C65FFC7B9A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B4EA947C92A0784B6001517E /* MidnightChannelComplication.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E3E558383F1A0E327C643517 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -53,7 +74,9 @@
 		7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutManager.swift; sourceTree = "<group>"; };
 		9422BC22A6BEC58382908E28 /* StaticNoiseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaticNoiseView.swift; sourceTree = "<group>"; };
 		A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchFaceView.swift; sourceTree = "<group>"; };
+		ABB07042AD4D95D0D50FBFEA /* MidnightComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidnightComplication.swift; sourceTree = "<group>"; };
 		AE42D2D041D13F47C367C50E /* MidnightChannelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidnightChannelApp.swift; sourceTree = "<group>"; };
+		B06004C7A0EF7D476EE105F2 /* MidnightChannelComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MidnightChannelComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B30ADE5733BF81A5300636A2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CCCDF3515EE46C6C659A345D /* YuSprite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuSprite.swift; sourceTree = "<group>"; };
 		CE4CC41BD3607151D7067D89 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
@@ -62,6 +85,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		08F3F2BB03C2FAB018505030 /* MidnightChannelComplication */ = {
+			isa = PBXGroup;
+			children = (
+				ABB07042AD4D95D0D50FBFEA /* MidnightComplication.swift */,
+			);
+			path = MidnightChannelComplication;
+			sourceTree = "<group>";
+		};
 		0D76A9CDB735EB4C85437101 /* MidnightChannelWatch */ = {
 			isa = PBXGroup;
 			children = (
@@ -107,6 +138,7 @@
 			isa = PBXGroup;
 			children = (
 				191E5F6967D22C52BE49CAF0 /* MidnightChannel */,
+				08F3F2BB03C2FAB018505030 /* MidnightChannelComplication */,
 				0D76A9CDB735EB4C85437101 /* MidnightChannelWatch */,
 				CC268A408A78F293DE513B53 /* Products */,
 			);
@@ -116,6 +148,7 @@
 			isa = PBXGroup;
 			children = (
 				2B80FABF4EBB051D36ED903F /* MidnightChannel.app */,
+				B06004C7A0EF7D476EE105F2 /* MidnightChannelComplication.appex */,
 				DFF8BACC6F174200BFD00017 /* MidnightChannelWatch.app */,
 			);
 			name = Products;
@@ -150,10 +183,12 @@
 			buildPhases = (
 				7057A6883DB26028DAA3E4EE /* Sources */,
 				B4531677D61B3ABE5E01816F /* Resources */,
+				025E175CFB3EF8C65FFC7B9A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F33BBAFFBBAEBBDD0DFFEF74 /* PBXTargetDependency */,
 			);
 			name = MidnightChannelWatch;
 			packageProductDependencies = (
@@ -161,6 +196,24 @@
 			productName = MidnightChannelWatch;
 			productReference = DFF8BACC6F174200BFD00017 /* MidnightChannelWatch.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B780035E1BEDFB6316FA5302 /* MidnightChannelComplication */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1364CAB1FB756573911F020C /* Build configuration list for PBXNativeTarget "MidnightChannelComplication" */;
+			buildPhases = (
+				619D430F2C654E67F6D69AA6 /* Sources */,
+				623A9AB078BB21926922C0B1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MidnightChannelComplication;
+			packageProductDependencies = (
+			);
+			productName = MidnightChannelComplication;
+			productReference = B06004C7A0EF7D476EE105F2 /* MidnightChannelComplication.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -172,11 +225,15 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					1E9A8AF6EAEE1F62F67CB6DC = {
-						DevelopmentTeam = LK4BTQ9M45;
+						DevelopmentTeam = 57A26AC7QJ;
 						ProvisioningStyle = Automatic;
 					};
 					6EC25A815DB4C9B886B30689 = {
-						DevelopmentTeam = LK4BTQ9M45;
+						DevelopmentTeam = 57A26AC7QJ;
+						ProvisioningStyle = Automatic;
+					};
+					B780035E1BEDFB6316FA5302 = {
+						DevelopmentTeam = 57A26AC7QJ;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -196,6 +253,7 @@
 			projectRoot = "";
 			targets = (
 				1E9A8AF6EAEE1F62F67CB6DC /* MidnightChannel */,
+				B780035E1BEDFB6316FA5302 /* MidnightChannelComplication */,
 				6EC25A815DB4C9B886B30689 /* MidnightChannelWatch */,
 			);
 		};
@@ -207,6 +265,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				D555BFD4B6EF7F7D750294EE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		623A9AB078BB21926922C0B1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C00CA156D8B79E025F78EF1 /* Fontsona4Golden.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -222,6 +288,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		619D430F2C654E67F6D69AA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				75A9BFE4DFD1F7FE745EB7B2 /* MidnightComplication.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7057A6883DB26028DAA3E4EE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -252,6 +326,11 @@
 			target = 6EC25A815DB4C9B886B30689 /* MidnightChannelWatch */;
 			targetProxy = 6ECFE6DB90BC52A02FCC0F14 /* PBXContainerItemProxy */;
 		};
+		F33BBAFFBBAEBBDD0DFFEF74 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B780035E1BEDFB6316FA5302 /* MidnightChannelComplication */;
+			targetProxy = 19687A1F6C7A3D151F3F20A9 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -261,14 +340,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = MidnightChannelWatch/MidnightChannelWatch.entitlements;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Midnight Channel";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Midnight Channel uses a background workout session to keep the watch face active.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Midnight Channel uses a background workout session to keep the watch face active.";
-				INFOPLIST_KEY_UIAppFonts = Fontsona4Golden.ttf;
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.osmarbetancourt.midnightchannel;
-				PRODUCT_BUNDLE_IDENTIFIER = com.osmarbetancourt.midnightchannel.watchkitapp;
+				INFOPLIST_FILE = MidnightChannelWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.adrianahernandez.midnightchannel.watchkitapp;
 				PRODUCT_NAME = "Midnight Channel";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -314,7 +387,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = LK4BTQ9M45;
+				DEVELOPMENT_TEAM = 57A26AC7QJ;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -344,6 +417,25 @@
 			};
 			name = Debug;
 		};
+		610C98494D95898306AA3673 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = MidnightChannelComplication/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adrianahernandez.midnightchannel.watchkitapp.p4gface;
+				PRODUCT_NAME = MidnightChannelComplication;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
 		872DE3A339425DD8F5AD4DBC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -359,12 +451,31 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.osmarbetancourt.midnightchannel;
+				PRODUCT_BUNDLE_IDENTIFIER = com.adrianahernandez.midnightchannel;
 				PRODUCT_NAME = MidnightChannel;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		BA9B8E8C698468F939DD3D55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = MidnightChannelComplication/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adrianahernandez.midnightchannel.watchkitapp.p4gface;
+				PRODUCT_NAME = MidnightChannelComplication;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
 		};
 		CAE5AB7937C22CA5FB04D5BF /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -403,7 +514,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = LK4BTQ9M45;
+				DEVELOPMENT_TEAM = 57A26AC7QJ;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -432,14 +543,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = MidnightChannelWatch/MidnightChannelWatch.entitlements;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Midnight Channel";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Midnight Channel uses a background workout session to keep the watch face active.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Midnight Channel uses a background workout session to keep the watch face active.";
-				INFOPLIST_KEY_UIAppFonts = Fontsona4Golden.ttf;
-				INFOPLIST_KEY_WKApplication = YES;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.osmarbetancourt.midnightchannel;
-				PRODUCT_BUNDLE_IDENTIFIER = com.osmarbetancourt.midnightchannel.watchkitapp;
+				INFOPLIST_FILE = MidnightChannelWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.adrianahernandez.midnightchannel.watchkitapp;
 				PRODUCT_NAME = "Midnight Channel";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -463,7 +568,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.osmarbetancourt.midnightchannel;
+				PRODUCT_BUNDLE_IDENTIFIER = com.adrianahernandez.midnightchannel;
 				PRODUCT_NAME = MidnightChannel;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -473,6 +578,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1364CAB1FB756573911F020C /* Build configuration list for PBXNativeTarget "MidnightChannelComplication" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				610C98494D95898306AA3673 /* Debug */,
+				BA9B8E8C698468F939DD3D55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		2BB8BAFCB97024423915036C /* Build configuration list for PBXNativeTarget "MidnightChannelWatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

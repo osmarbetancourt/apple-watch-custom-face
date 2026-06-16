@@ -10,18 +10,27 @@ final class WorkoutManager: NSObject, ObservableObject {
     private var session: HKWorkoutSession?
     private var builder: HKLiveWorkoutBuilder?
 
+    // DEBUG: surfaced on-screen so we can see if the session actually runs.
+    @Published var debugStatus: String = "init"
+
     func requestAuthorizationAndStart() {
-        guard HKHealthStore.isHealthDataAvailable() else { return }
+        guard HKHealthStore.isHealthDataAvailable() else {
+            debugStatus = "no-healthdata"
+            return
+        }
+
+        // Start the session IMMEDIATELY — do not wait for the authorization
+        // prompt. On watchOS the Health permission sheet appears on the paired
+        // iPHONE, and the auth callback never fires until the user answers it
+        // there. Waiting on that callback meant the session never started if
+        // the prompt was missed. The session itself doesn't need read/share
+        // permission to start and hold the foreground, so we kick it off now
+        // and request authorization in parallel (best-effort).
+        startSession()
 
         let typesToShare: Set = [HKQuantityType.workoutType()]
         let typesToRead:  Set<HKObjectType> = []
-
-        healthStore.requestAuthorization(toShare: typesToShare, read: typesToRead) { [weak self] granted, _ in
-            guard granted else { return }
-            Task { @MainActor in
-                self?.startSession()
-            }
-        }
+        healthStore.requestAuthorization(toShare: typesToShare, read: typesToRead) { _, _ in }
     }
 
     private func startSession() {
@@ -39,8 +48,10 @@ final class WorkoutManager: NSObject, ObservableObject {
             self.builder = newBuilder
             newSession.startActivity(with: .now)
             newBuilder.beginCollection(withStart: .now) { _, _ in }
+            debugStatus = "started:\(newSession.state.rawValue)"
         } catch {
             // HealthKit session failed — app still works, just won't stay foregrounded as aggressively
+            debugStatus = "ERR:\(error.localizedDescription)"
             print("[WorkoutManager] Failed to start session: \(error)")
         }
     }
@@ -59,10 +70,14 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
     nonisolated func workoutSession(_ workoutSession: HKWorkoutSession,
                                     didChangeTo toState: HKWorkoutSessionState,
                                     from fromState: HKWorkoutSessionState,
-                                    date: Date) {}
+                                    date: Date) {
+        Task { @MainActor in self.debugStatus = "state:\(toState.rawValue)" }
+    }
 
     nonisolated func workoutSession(_ workoutSession: HKWorkoutSession,
-                                    didFailWithError error: Error) {}
+                                    didFailWithError error: Error) {
+        Task { @MainActor in self.debugStatus = "FAIL:\(error.localizedDescription)" }
+    }
 }
 
 extension WorkoutManager: HKLiveWorkoutBuilderDelegate {

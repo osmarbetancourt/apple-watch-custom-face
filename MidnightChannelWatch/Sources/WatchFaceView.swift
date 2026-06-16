@@ -4,25 +4,38 @@ import AVKit
 struct WatchFaceView: View {
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
+    // Time plate aligns to the mosaic grid:
+    // left edge = first-tile divider (0.42); plate sits anchored to the top,
+    // ~70% in the top tile and ~30% spilling into the tile below (top-row line = 0.20)
+    private let plateStartX: CGFloat = 0.42
+    private let plateTopY: CGFloat = 0.07    // nudged slightly lower
+    private let plateBottomY: CGFloat = 0.27 // slightly shorter overall
+
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1.0)) { context in
-            // Content layer respects safe area so overlays don't clip on the curve.
-            ZStack {
-                // Top-left P4 logo — pinned to true top-left corner (ignores safe area)
-                Image("p4g_logo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 32)
-                    .opacity(isLuminanceReduced ? 0.5 : 1.0)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .padding(.leading, 6)
-                    .padding(.top, 4)
-                    .ignoresSafeArea(edges: .top)
+            GeometryReader { geo in
+                let w = geo.size.width
+                let h = geo.size.height
+                let plateW = w * (1.0 - plateStartX)
+                let plateH = h * (plateBottomY - plateTopY)
+                ZStack(alignment: .topLeading) {
+                    // Top-left P4 logo — pinned to true top-left corner
+                    Image("p4g_logo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 38)
+                        .opacity(isLuminanceReduced ? 0.5 : 1.0)
+                        .padding(.leading, 6)
+                        .padding(.top, 4)
 
-                // Top-right black time plate — pinned to top-right corner
-                TimePlate(date: context.date, isLuminanceReduced: isLuminanceReduced)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    // Black time plate — lower band, left edge on the grid line
+                    TimePlate(date: context.date, isLuminanceReduced: isLuminanceReduced)
+                        .frame(width: plateW, height: plateH, alignment: .center)
+                        .position(x: w * plateStartX + plateW / 2,
+                                  y: h * plateTopY + plateH / 2)
+                }
             }
+            .ignoresSafeArea()
             // Mosaic fills the whole screen behind the content.
             .background {
                 P4Mosaic(isLuminanceReduced: isLuminanceReduced)
@@ -46,28 +59,28 @@ private struct TimePlate: View {
         date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()).uppercased()
     }
 
+    private var ink: Color { isLuminanceReduced ? P4Color.cream.opacity(0.5) : P4Color.cream }
+
     var body: some View {
         VStack(alignment: .trailing, spacing: -2) {
             Text(dateLine)
                 .font(P4Font.label(11))
-                .foregroundColor(P4Color.white)
+                .foregroundColor(ink)
                 .tracking(1)
                 .lineLimit(1)
                 .fixedSize()
             Text("\(hourStr):\(minuteStr)")
-                .font(P4Font.time(40))
-                .foregroundColor(.white)
+                .font(P4Font.time(32))
+                .foregroundColor(ink)
                 .lineLimit(1)
                 .fixedSize()
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+        .padding(.trailing, 10)
         .background(
             Rectangle()
-                .fill(Color.black.opacity(isLuminanceReduced ? 0.7 : 0.92))
+                .fill(isLuminanceReduced ? Color.black.opacity(0.7) : Color.black)
         )
-        .padding(.trailing, 2)
-        .padding(.top, 2)
     }
 }
 

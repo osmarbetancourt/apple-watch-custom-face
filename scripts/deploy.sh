@@ -12,9 +12,13 @@ set -euo pipefail
 # ---- config ----------------------------------------------------------------
 SCHEME="MidnightChannel"
 PROJECT="MidnightChannel.xcodeproj"
-BUNDLE_ID="com.osmarbetancourt.midnightchannel"
+BUNDLE_ID="com.adrianahernandez.midnightchannel"
 # Osmar's iPhone 17 Pro Max — hardcoded, never deploy elsewhere
 DEVICE_ID="1FB1E545-EABB-5E0C-B76A-48FDE4216324"
+# Osmar's Apple Watch Series 11 — UDID registered to Adriana's team (one-time
+# Xcode GUI run done). Direct watch install works over the local-network tunnel.
+WATCH_ID="00008310-0008751A0110E01E"
+WATCH_SCHEME="MidnightChannelWatch"
 
 cd "$(dirname "$0")/.."
 
@@ -27,7 +31,27 @@ err()  { printf "\033[31m✗ %s\033[0m\n" "$1" >&2; }
 # ---- list mode -------------------------------------------------------------
 if [[ "${1:-}" == "--list" ]]; then
   b "Connected devices:"
-  xcrun devicectl list devices 2>/dev/null | grep -E "iPhone|iPad" || echo "  none found"
+  xcrun devicectl list devices 2>/dev/null | grep -E "iPhone|iPad|Watch" || echo "  none found"
+  exit 0
+fi
+
+# ---- watch-direct mode -----------------------------------------------------
+# Builds the watch scheme and installs straight to the Apple Watch over the
+# local-network tunnel. Requires: VPN excludes 192.168.1.0/24, watch awake.
+if [[ "${1:-}" == "--watch" ]]; then
+  ok "Targeting: Osmar's Apple Watch ($WATCH_ID)"
+  b "Generating Xcode project..."; xcodegen generate --spec project.yml >/dev/null; ok "Generated."
+  b "Building $WATCH_SCHEME for the watch..."
+  xcodebuild -project "$PROJECT" -scheme "$WATCH_SCHEME" \
+    -destination "platform=watchOS,id=$WATCH_ID" \
+    -allowProvisioningUpdates -configuration Debug build 2>&1 | tail -3
+  WAPP=$(find ~/Library/Developer/Xcode/DerivedData/MidnightChannel-*/Build/Products/Debug-watchos \
+    -maxdepth 1 -name "Midnight Channel.app" 2>/dev/null | head -1)
+  [[ -z "$WAPP" ]] && { err "No watch .app found."; exit 1; }
+  b "Installing directly to the watch..."
+  xcrun devicectl device install app --device "$WATCH_ID" "$WAPP" 2>&1 | tail -3
+  ok "MIDNIGHT CHANNEL deployed straight to your Apple Watch!"
+  echo "  Open it from the watch app grid to see the face."
   exit 0
 fi
 
