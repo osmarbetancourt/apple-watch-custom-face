@@ -20,6 +20,8 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Midnight Channel shows a spinning disk when music is playing.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Midnight Channel shows your heart rate and keeps the watch face active.</string>
 	<key>NSHealthUpdateUsageDescription</key>

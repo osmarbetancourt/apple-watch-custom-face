@@ -1,17 +1,43 @@
 import SwiftUI
 
 struct CompanionView: View {
+    @ObservedObject private var relay = MusicRelay.shared
+
     var body: some View {
         ZStack {
             Color(hex: "#070707").ignoresSafeArea()
-            VStack(spacing: 20) {
-                Text("MIDNIGHT CHANNEL")
-                    .font(.system(size: 22, weight: .black, design: .default))
-                    .foregroundColor(Color(hex: "#F5C400"))
-                    .tracking(6)
-                Text("Open the app on your Apple Watch")
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(Color(hex: "#F0EFE4").opacity(0.6))
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("MIDNIGHT CHANNEL")
+                        .font(.system(size: 18, weight: .black))
+                        .foregroundColor(Color(hex: "#F5C400"))
+                        .tracking(4)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.bottom, 8)
+
+                    Text("isPlaying: \(relay.isPlaying ? "YES" : "NO")")
+                        .font(.system(size: 13, weight: .bold, design: .monospaced))
+                        .foregroundColor(relay.isPlaying ? .green : .red)
+
+                    Divider().background(Color.gray)
+
+                    Text("NowPlayingInfo:")
+                        .font(.system(size: 12, weight: .bold, design: .monospaced))
+                        .foregroundColor(Color(hex: "#F5C400"))
+
+                    ForEach(relay.nowPlayingLines, id: \.self) { line in
+                        Text(line)
+                            .font(.system(size: 11, design: .monospaced))
+                            .foregroundColor(Color(hex: "#F0EFE4"))
+                    }
+
+                    if relay.nowPlayingLines.isEmpty {
+                        Text("(nil)")
+                            .font(.system(size: 11, design: .monospaced))
+                            .foregroundColor(.gray)
+                    }
+                }
+                .padding(16)
             }
         }
     }

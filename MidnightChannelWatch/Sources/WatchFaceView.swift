@@ -44,6 +44,19 @@ struct WatchFaceView: View {
                                 playWeakness = true
                             }
 
+                        // Spinning disk — at the start of the left cream tile
+                        SpinningDisk(size: 42, dimmed: isLuminanceReduced)
+                            .position(x: w * 0.14, y: h * 0.56 - 21)
+
+                        // P4G quarter-ring — top-right, behind the time plate
+                        let ringSize = w * (1.0 - plateStartX) * 0.715
+                        Image("yellow_circle")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: ringSize, height: ringSize)
+                            .opacity(isLuminanceReduced ? 0.4 : 1.0)
+                            .position(x: w - ringSize / 2, y: ringSize / 2)
+
                         // Black time plate — lower band, left edge on the grid line
                         TimePlate(date: context.date, isLuminanceReduced: isLuminanceReduced)
                             .frame(width: plateW, height: plateH, alignment: .center)

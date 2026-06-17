@@ -14,6 +14,11 @@ final class WeatherManager: NSObject, ObservableObject {
     @Published var condition: Condition = .unknown
 
     private let locationManager = CLLocationManager()
+    private var lastLat: Double? = nil
+    private var lastLon: Double? = nil
+    private var refreshTimer: Timer? = nil
+
+    private static let refreshInterval: TimeInterval = 30 * 60 // 30 min
 
     override init() {
         super.init()
@@ -24,6 +29,18 @@ final class WeatherManager: NSObject, ObservableObject {
     func start() {
         locationManager.requestWhenInUseAuthorization()
         locationManager.requestLocation()
+        // Periodic refresh — re-fetches with cached coords every 30 min.
+        refreshTimer = Timer.scheduledTimer(withTimeInterval: Self.refreshInterval, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.refresh() }
+        }
+    }
+
+    private func refresh() {
+        if let lat = lastLat, let lon = lastLon {
+            fetch(lat: lat, lon: lon)
+        } else {
+            locationManager.requestLocation()
+        }
     }
 
     private func fetch(lat: Double, lon: Double) {
@@ -61,7 +78,11 @@ extension WeatherManager: CLLocationManagerDelegate {
                                      didUpdateLocations locations: [CLLocation]) {
         guard let loc = locations.last else { return }
         let lat = loc.coordinate.latitude, lon = loc.coordinate.longitude
-        Task { @MainActor in self.fetch(lat: lat, lon: lon) }
+        Task { @MainActor in
+            self.lastLat = lat
+            self.lastLon = lon
+            self.fetch(lat: lat, lon: lon)
+        }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager,

@@ -75,7 +75,7 @@ ok "Build complete."
 
 # ---- find .app path --------------------------------------------------------
 APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "MidnightChannel.app" \
-  -path "*/Debug-iphoneos/*" 2>/dev/null | head -1)
+  -path "*/Build/Products/Debug-iphoneos/*" -not -path "*/Index.noindex/*" 2>/dev/null | head -1)
 
 if [[ -z "$APP_PATH" ]]; then
   err "Could not find built .app in DerivedData."

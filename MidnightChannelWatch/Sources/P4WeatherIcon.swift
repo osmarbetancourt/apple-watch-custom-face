@@ -14,23 +14,26 @@ struct P4WeatherIcon: View {
     private let bolt = Color(red: 0.98, green: 0.85, blue: 0.20)
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: size * 0.18)
-                .fill(tile)
-            icon
-                .frame(width: size * 0.74, height: size * 0.74)
-        }
-        .frame(width: size, height: size)
+        icon
+            .frame(width: size, height: size)
     }
 
     @ViewBuilder private var icon: some View {
         switch condition {
-        case .sunny:           Sunburst().fill(orange)
-        case .cloudy, .fog:    CloudPair().fill(grey)
-        case .rain:            Umbrella().fill(blue)
-        case .storm:           StormSplit(blue: blue, bolt: bolt)
-        case .snow:            Snow().fill(grey)
-        case .unknown:         CloudPair().fill(grey.opacity(0.6))
+        case .sunny:
+            Sunburst().fill(orange)
+        case .cloudy:
+            Image("cloudy_icon").resizable().scaledToFit()
+        case .fog:
+            Image("fog_icon").resizable().scaledToFit()
+        case .rain:
+            Image("rain_icon").resizable().scaledToFit()
+        case .storm:
+            Image("storm_icon").resizable().scaledToFit()
+        case .snow:
+            Snow().fill(grey)
+        case .unknown:
+            Image("cloudy_icon").resizable().scaledToFit().opacity(0.6)
         }
     }
 }
@@ -81,56 +84,41 @@ private struct CloudPair: Shape {
     }
 }
 
-// Umbrella: canopy arc + handle.
+// Umbrella: solid canopy arc + straight handle. Kept simple so it reads at 20px.
 private struct Umbrella: Shape {
     func path(in rect: CGRect) -> Path {
         var p = Path()
-        let c = CGPoint(x: rect.midX, y: rect.midY - rect.height * 0.05)
-        let r = rect.width * 0.45
-        // Canopy (half disc).
-        p.move(to: CGPoint(x: c.x - r, y: c.y))
-        p.addArc(center: c, radius: r, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
-        // Scalloped bottom.
-        let scallops = 4
-        for i in stride(from: scallops, through: 1, by: -1) {
-            let x0 = c.x - r + (CGFloat(i) / CGFloat(scallops)) * 2 * r
-            let xMid = x0 - r / CGFloat(scallops)
-            p.addQuadCurve(to: CGPoint(x: x0 - 2 * r / CGFloat(scallops), y: c.y),
-                           control: CGPoint(x: xMid, y: c.y + r * 0.22))
-        }
+        let cx = rect.midX
+        let cy = rect.minY + rect.height * 0.42
+        let r  = rect.width * 0.46
+        // Canopy — filled half-disc, flat bottom edge.
+        p.move(to: CGPoint(x: cx - r, y: cy))
+        p.addArc(center: CGPoint(x: cx, y: cy), radius: r,
+                 startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
         p.closeSubpath()
-        // Handle.
-        let hw = rect.width * 0.07
-        p.addRect(CGRect(x: c.x - hw / 2, y: c.y, width: hw, height: r * 1.05))
-        let hook = rect.width * 0.12
-        p.addEllipse(in: CGRect(x: c.x - hook, y: c.y + r * 0.85, width: hook, height: hook))
+        // Straight handle as a thin rect.
+        let hw = rect.width * 0.09
+        p.addRect(CGRect(x: cx - hw / 2, y: cy, width: hw, height: r * 0.95))
         return p
     }
 }
 
-// Storm: umbrella on the left, lightning bolt on the right, split corner-to-corner.
+// Storm: grey cloud with a yellow bolt overlapping it — matches P4G reference.
 private struct StormSplit: View {
     let blue: Color
     let bolt: Color
     var body: some View {
         ZStack {
-            Umbrella().fill(blue)
-                .mask(TriangleTopLeft())
+            // Grey cloud shifted slightly upward.
+            CloudPair()
+                .fill(Color(red: 0.68, green: 0.68, blue: 0.68))
+                .scaleEffect(0.85)
+                .offset(y: -3)
+            // Bold yellow bolt in the lower-center.
             Bolt().fill(bolt)
-                .frame(width: 12, height: 16)
-                .offset(x: 7, y: 4)
+                .frame(width: 9, height: 13)
+                .offset(x: 1, y: 4)
         }
-    }
-}
-
-private struct TriangleTopLeft: Shape {
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        p.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        p.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        p.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-        p.closeSubpath()
-        return p
     }
 }
 
