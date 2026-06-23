@@ -39,11 +39,17 @@ fi
 # Builds the watch scheme and installs straight to the Apple Watch over the
 # local-network tunnel. Requires: VPN excludes 192.168.1.0/24, watch awake.
 if [[ "${1:-}" == "--watch" ]]; then
-  ok "Targeting: Osmar's Apple Watch ($WATCH_ID)"
+  b "Detecting Apple Watch..."
+  WATCH_ID=$(xcrun devicectl list devices 2>/dev/null \
+    | grep -i "watch" \
+    | grep -oE '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}' \
+    | head -1)
+  [[ -z "$WATCH_ID" ]] && { err "No Apple Watch found. Is it awake and paired?"; exit 1; }
+  ok "Found Apple Watch: $WATCH_ID"
   b "Generating Xcode project..."; xcodegen generate --spec project.yml >/dev/null; ok "Generated."
   b "Building $WATCH_SCHEME for the watch..."
   xcodebuild -project "$PROJECT" -scheme "$WATCH_SCHEME" \
-    -destination "platform=watchOS,id=$WATCH_ID" \
+    -destination "generic/platform=watchOS" \
     -allowProvisioningUpdates -configuration Debug build 2>&1 | tail -3
   WAPP=$(find ~/Library/Developer/Xcode/DerivedData/MidnightChannel-*/Build/Products/Debug-watchos \
     -maxdepth 1 -name "Midnight Channel.app" 2>/dev/null | head -1)

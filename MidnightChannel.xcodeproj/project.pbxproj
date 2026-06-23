@@ -12,6 +12,7 @@
 		2628DB2EFD1F91C6162B3D7D /* WatchFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */; };
 		3D00A0675415A28561562A08 /* CRTEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79195C242268D1F2F78368C1 /* CRTEffect.swift */; };
 		436529DCFFE6640B0E3926C6 /* WeaknessAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */; };
+		43C22BF42414D44BE4F9D318 /* PersonaData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A16880FDD93F07842851355 /* PersonaData.swift */; };
 		4672C4B55F7C781FF3C6DD60 /* WeatherManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727F4B2DDEF22483900D7612 /* WeatherManager.swift */; };
 		5BE77304E48D5D432D0DBA8A /* Fontsona4Golden.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03D53F933BE067BDB6B57DF4 /* Fontsona4Golden.ttf */; };
 		5D21BB16D85DEF47DA3B3045 /* MidnightChannelWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DFF8BACC6F174200BFD00017 /* MidnightChannelWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -22,11 +23,13 @@
 		B3B30056CA2292B4D3AFC53E /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A29A1270DE5C535B8414F4C /* WorkoutManager.swift */; };
 		B4EA947C92A0784B6001517E /* MidnightChannelComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B06004C7A0EF7D476EE105F2 /* MidnightChannelComplication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B5AA2CFAB092C44181D2318E /* persona_scream.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = EBFC7FEBEF90C0F058835039 /* persona_scream.mp3 */; };
+		D0F28B2FD5CD1066C7A171A4 /* ArcanaCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A51719167243FC8F8CCA51B /* ArcanaCard.swift */; };
 		D555BFD4B6EF7F7D750294EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B30ADE5733BF81A5300636A2 /* Assets.xcassets */; };
 		E433569A317EE9793CE68A7D /* P4WeatherIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE9E5F8DC75B222C46BD4B6 /* P4WeatherIcon.swift */; };
 		EEC4F8491A58B0AE7F23F3A7 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4CC41BD3607151D7067D89 /* DesignSystem.swift */; };
 		EFC26C834C8B9AC77846718A /* CompanionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94C4174316FC5E8F88B5FAE /* CompanionView.swift */; };
 		F1E252430BC7325F33CE0DE7 /* MidnightChannelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE42D2D041D13F47C367C50E /* MidnightChannelApp.swift */; };
+		F31D1A0E91D58C9E8402A6B4 /* FusionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48E6196A948A85132BC4DC6 /* FusionView.swift */; };
 		FAFA8154C43DE54D580C680B /* MetricsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5B81001E060EEC6DB57463 /* MetricsManager.swift */; };
 /* End PBXBuildFile section */
 
@@ -77,7 +80,9 @@
 		0EE9E5F8DC75B222C46BD4B6 /* P4WeatherIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P4WeatherIcon.swift; sourceTree = "<group>"; };
 		0F95BAB6D5967F892807D495 /* SpinningDisk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinningDisk.swift; sourceTree = "<group>"; };
 		11A6319559881226F614A453 /* MusicRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicRelay.swift; sourceTree = "<group>"; };
+		1A51719167243FC8F8CCA51B /* ArcanaCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcanaCard.swift; sourceTree = "<group>"; };
 		2B80FABF4EBB051D36ED903F /* MidnightChannel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MidnightChannel.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A16880FDD93F07842851355 /* PersonaData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaData.swift; sourceTree = "<group>"; };
 		442FD54115E8587A535407E8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeaknessAnimation.swift; sourceTree = "<group>"; };
 		6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidnightChannelApp.swift; sourceTree = "<group>"; };
@@ -90,6 +95,7 @@
 		AE42D2D041D13F47C367C50E /* MidnightChannelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidnightChannelApp.swift; sourceTree = "<group>"; };
 		B06004C7A0EF7D476EE105F2 /* MidnightChannelComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MidnightChannelComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B30ADE5733BF81A5300636A2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B48E6196A948A85132BC4DC6 /* FusionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FusionView.swift; sourceTree = "<group>"; };
 		C47362848307EDC0ECDA860B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CE4CC41BD3607151D7067D89 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		DFF8BACC6F174200BFD00017 /* MidnightChannelWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MidnightChannelWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -140,11 +146,14 @@
 		A294791B1D34429E1DE2B966 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				1A51719167243FC8F8CCA51B /* ArcanaCard.swift */,
 				79195C242268D1F2F78368C1 /* CRTEffect.swift */,
 				CE4CC41BD3607151D7067D89 /* DesignSystem.swift */,
+				B48E6196A948A85132BC4DC6 /* FusionView.swift */,
 				7D5B81001E060EEC6DB57463 /* MetricsManager.swift */,
 				6433E5B4BA42E7E804CF71BA /* MidnightChannelApp.swift */,
 				0EE9E5F8DC75B222C46BD4B6 /* P4WeatherIcon.swift */,
+				3A16880FDD93F07842851355 /* PersonaData.swift */,
 				0F95BAB6D5967F892807D495 /* SpinningDisk.swift */,
 				A6D0D59E56A9F12F55887677 /* WatchFaceView.swift */,
 				5316C47FA66766B8201C2AE7 /* WeaknessAnimation.swift */,
@@ -321,11 +330,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D0F28B2FD5CD1066C7A171A4 /* ArcanaCard.swift in Sources */,
 				3D00A0675415A28561562A08 /* CRTEffect.swift in Sources */,
 				EEC4F8491A58B0AE7F23F3A7 /* DesignSystem.swift in Sources */,
+				F31D1A0E91D58C9E8402A6B4 /* FusionView.swift in Sources */,
 				FAFA8154C43DE54D580C680B /* MetricsManager.swift in Sources */,
 				9E7ED9392A8FED5A052F79A6 /* MidnightChannelApp.swift in Sources */,
 				E433569A317EE9793CE68A7D /* P4WeatherIcon.swift in Sources */,
+				43C22BF42414D44BE4F9D318 /* PersonaData.swift in Sources */,
 				0B43A89D0320686A5B6DDCAA /* SpinningDisk.swift in Sources */,
 				2628DB2EFD1F91C6162B3D7D /* WatchFaceView.swift in Sources */,
 				436529DCFFE6640B0E3926C6 /* WeaknessAnimation.swift in Sources */,

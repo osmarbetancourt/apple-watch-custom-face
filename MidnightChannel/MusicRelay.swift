@@ -84,11 +84,30 @@ final class MusicRelay: NSObject, ObservableObject, WCSessionDelegate {
             name: AVAudioSession.silenceSecondaryAudioHintNotification,
             object: AVAudioSession.sharedInstance()
         )
+        NotificationCenter.default.addObserver(self, selector: #selector(appDidEnterBackground),
+            name: UIApplication.didEnterBackgroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(appDidEnterForeground),
+            name: UIApplication.willEnterForegroundNotification, object: nil)
         checkAndSend()
-        // Poll every 2s as a safety net — notifications alone can be delayed
+        startPollTimer()
+    }
+
+    private func startPollTimer() {
+        pollTimer?.invalidate()
         pollTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
             self?.checkAndSend()
         }
+    }
+
+    @objc private func appDidEnterBackground() {
+        pollTimer?.invalidate()
+        pollTimer = nil
+        checkAndSend()
+    }
+
+    @objc private func appDidEnterForeground() {
+        startPollTimer()
+        checkAndSend()
     }
 
     @objc private func audioHintChanged() { checkAndSend() }
@@ -134,12 +153,12 @@ final class MusicRelay: NSObject, ObservableObject, WCSessionDelegate {
     private func sendToWatch(isPlaying: Bool, title: String, artist: String, artData: Data? = nil) {
         var payload: [String: Any] = ["isPlaying": isPlaying, "title": title, "artist": artist]
         if let data = artData { payload["albumArt"] = data }
-        slog("→ Watch: isPlaying=\(isPlaying) title=\(title) art=\(artData != nil)")
-        guard WCSession.default.isReachable else {
-            WCSession.default.transferUserInfo(payload); return
-        }
-        WCSession.default.sendMessage(payload, replyHandler: nil) { _ in
-            WCSession.default.transferUserInfo(payload)
+        slog("→ Watch: isPlaying=\(isPlaying) title=\(title) art=\(artData != nil) reachable=\(WCSession.default.isReachable)")
+        // Always queue via transferUserInfo so delivery works in background.
+        // Also try sendMessage when reachable for instant foreground updates.
+        WCSession.default.transferUserInfo(payload)
+        if WCSession.default.isReachable {
+            WCSession.default.sendMessage(payload, replyHandler: nil, errorHandler: nil)
         }
     }
 }

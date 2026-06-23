@@ -8,6 +8,9 @@ struct WatchFaceView: View {
     // Triggers the weakness glasses animation overlay.
     @State private var playWeakness = false
 
+    // Triggers the persona fusion screen.
+    @State private var showFusion = false
+
     // Live face metrics.
     @StateObject private var metrics = MetricsManager()
     @StateObject private var weather = WeatherManager()
@@ -16,8 +19,38 @@ struct WatchFaceView: View {
     // left edge = first-tile divider (0.42); plate sits anchored to the top,
     // ~70% in the top tile and ~30% spilling into the tile below (top-row line = 0.20)
     private let plateStartX: CGFloat = 0.42
-    private let plateTopY: CGFloat = 0.07    // nudged slightly lower
-    private let plateBottomY: CGFloat = 0.27 // slightly shorter overall
+    private let plateTopY: CGFloat = 0.07
+    private let plateBottomY: CGFloat = 0.27
+
+    private static let arcanaNames = [
+        "arcana_fool", "arcana_magician", "arcana_priestess", "arcana_empress",
+        "arcana_emperor", "arcana_hierophant", "arcana_lovers", "arcana_chariot",
+        "arcana_justice", "arcana_hermit", "arcana_fortune", "arcana_strength",
+        "arcana_hanged", "arcana_death", "arcana_temperance", "arcana_devil",
+        "arcana_tower", "arcana_star", "arcana_moon", "arcana_sun",
+        "arcana_judgement", "arcana_world_a", "arcana_world_b", "arcana_aeon",
+        "arcana_back_card"
+    ]
+    private var todayArcana: String {
+        let day = Calendar.current.component(.day, from: Date())
+        return Self.arcanaNames[(day - 1) % Self.arcanaNames.count]
+    }
+
+    private func locationLine(label: String, value: String, dimmed: Bool) -> some View {
+        VStack(spacing: 1) {
+            Text(label)
+                .font(P4Font.label(9))
+                .foregroundColor(P4Color.yellow)
+            Text(value)
+                .font(P4Font.label(11))
+                .foregroundColor(dimmed ? P4Color.cream.opacity(0.6) : P4Color.cream)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 4)
+        .background(Color.black.opacity(dimmed ? 0.6 : 0.85))
+    }
 
     var body: some View {
         ZStack {
@@ -44,9 +77,10 @@ struct WatchFaceView: View {
                                 playWeakness = true
                             }
 
-                        // Spinning disk — at the start of the left cream tile
-                        SpinningDisk(size: 42, dimmed: isLuminanceReduced)
-                            .position(x: w * 0.14, y: h * 0.56 - 21)
+                        // Left cream tile — spinning arcana card, tap opens fusion
+                        ArcanaCard(arcanaName: todayArcana, dimmed: isLuminanceReduced)
+                            .onTapGesture { showFusion = true }
+                            .position(x: w * 0.09, y: h * 0.38)
 
                         // P4G quarter-ring — top-right, behind the time plate
                         let ringSize = w * (1.0 - plateStartX) * 0.715
@@ -56,6 +90,15 @@ struct WatchFaceView: View {
                             .frame(width: ringSize, height: ringSize)
                             .opacity(isLuminanceReduced ? 0.4 : 1.0)
                             .position(x: w - ringSize / 2, y: ringSize / 2)
+
+                        // Right cream tile — country / city / floor
+                        LocationTile(
+                            country: weather.country,
+                            city: weather.city,
+                            dimmed: isLuminanceReduced
+                        )
+                        .frame(width: w * 0.18, height: h * 0.53)
+                        .position(x: w - w * 0.09, y: h * 0.265)
 
                         // Black time plate — lower band, left edge on the grid line
                         TimePlate(date: context.date, isLuminanceReduced: isLuminanceReduced)
@@ -103,6 +146,12 @@ struct WatchFaceView: View {
             // ── Weakness animation overlay (on top of everything) ──
             WeaknessAnimation(isPlaying: $playWeakness)
                 .allowsHitTesting(false)
+
+            // ── Persona fusion overlay (same ZStack layer = no system chrome) ──
+            if showFusion {
+                FusionView(isPresented: $showFusion)
+                    .ignoresSafeArea()
+            }
         }
         .onAppear {
             metrics.start()
@@ -323,4 +372,34 @@ private struct P4Mosaic: View {
             .position(x: geo.size.width * (x + rw/2), y: geo.size.height * (y + rh/2))
     }
 
+}
+
+// MARK: - Location Tile (right cream column)
+private struct LocationTile: View {
+    let country: String?
+    let city: String?
+    let dimmed: Bool
+
+    var body: some View {
+        VStack {
+            Spacer()
+            VStack(spacing: 2) {
+                Text(country ?? "--")
+                    .font(P4Font.label(11))
+                    .foregroundColor(.black)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                Text(city ?? "--")
+                    .font(P4Font.label(10))
+                    .foregroundColor(.black)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 2)
+            .padding(.bottom, 6)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
 }

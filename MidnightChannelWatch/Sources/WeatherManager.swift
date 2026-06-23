@@ -12,18 +12,21 @@ final class WeatherManager: NSObject, ObservableObject {
 
     @Published var tempC: Int? = nil
     @Published var condition: Condition = .unknown
+    @Published var city: String? = nil
+    @Published var country: String? = nil
 
     private let locationManager = CLLocationManager()
     private var lastLat: Double? = nil
     private var lastLon: Double? = nil
     private var refreshTimer: Timer? = nil
+    private let geocoder = CLGeocoder()
 
     private static let refreshInterval: TimeInterval = 30 * 60 // 30 min
 
     override init() {
         super.init()
         locationManager.delegate = self
-        locationManager.desiredAccuracy = kCLLocationAccuracyReduced
+        locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters
     }
 
     func start() {
@@ -82,6 +85,7 @@ extension WeatherManager: CLLocationManagerDelegate {
             self.lastLat = lat
             self.lastLon = lon
             self.fetch(lat: lat, lon: lon)
+            self.reverseGeocode(loc)
         }
     }
 
@@ -94,5 +98,27 @@ extension WeatherManager: CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         print("[WeatherManager] location failed: \(error)")
+    }
+}
+
+// MARK: - Private helpers
+private extension WeatherManager {
+    func reverseGeocode(_ location: CLLocation) {
+        geocoder.reverseGeocodeLocation(location) { [weak self] placemarks, error in
+            guard let self, let p = placemarks?.first else {
+                print("[Geocoder] failed: \(error?.localizedDescription ?? "no placemarks")")
+                return
+            }
+            print("[Geocoder] locality=\(p.locality ?? "nil") subLocality=\(p.subLocality ?? "nil") thoroughfare=\(p.thoroughfare ?? "nil") adminArea=\(p.administrativeArea ?? "nil")")
+            let rawCity = p.locality ?? p.administrativeArea ?? ""
+            let rawCountry = p.isoCountryCode ?? ""
+            let city = String(rawCity.uppercased().prefix(14))
+            let country = rawCountry.uppercased()
+            print("[Geocoder] → city=\(city) country=\(country)")
+            Task { @MainActor in
+                self.city = city.isEmpty ? nil : city
+                self.country = country.isEmpty ? nil : country
+            }
+        }
     }
 }
